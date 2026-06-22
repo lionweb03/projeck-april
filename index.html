@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk sayangcuu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{
+background:linear-gradient(-45deg,#ff8fc7,#ffc2df,#ff9ad5,#ffd6ea);
+background-size:400% 400%;
+animation:bg 10s ease infinite;
+overflow-x:hidden;
+padding:20px;
+}
+@keyframes bg{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+.container{max-width:600px;margin:auto;position:relative;z-index:2}
+.card{
+background:rgba(255,255,255,.85);
+backdrop-filter:blur(10px);
+border-radius:25px;
+padding:20px;
+margin-bottom:20px;
+box-shadow:0 8px 20px rgba(0,0,0,.1);
+}
+h1,h2{text-align:center;color:#ff2d7a}
+p{color:#555}
+.hero{text-align:center}
+.hero img{
+width:250px;
+height:250px;
+border-radius:50%;
+object-fit:cover;
+border:8px solid white;
+box-shadow:0 0 20px rgba(255,45,122,.4);
+margin:15px auto;
+display:block;
+}
+.slider{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:15px;
+}
+
+.slider img{
+width:100%;
+height:250px;
+object-fit:cover;
+border-radius:15px;
+display:block;
+transition:.3s;
+cursor:pointer;
+}
+
+.slider img:hover{
+transform:scale(1.03);
+}
+input[type=range]{width:100%}
+.value{text-align:center;font-size:40px;color:#ff2d7a;font-weight:bold}
+button{
+width:100%;padding:14px;border:none;border-radius:15px;
+background:#ff2d7a;color:white;font-size:17px;cursor:pointer;
+}
+.kiss{text-align:center;font-size:40px;color:#ff2d7a;margin-top:10px}
+.reason{
+background:#fff0f7;border:2px solid #ff9ac8;
+padding:15px;border-radius:15px;margin-top:10px;cursor:pointer;
+}
+.reason .text{display:none;margin-top:10px}
+.reason.active .text{display:block}
+textarea{
+width:100%;height:120px;border:none;border-radius:15px;
+padding:15px;margin-bottom:10px;
+}
+.footer{text-align:center;color:white;font-weight:bold;padding:20px}
+.side{
+position:fixed;font-size:24px;animation:pulse 1.5s infinite;z-index:1
+}
+@keyframes pulse{50%{transform:scale(1.5)}}
+.fall{
+position:fixed;top:-50px;pointer-events:none;animation:fall linear forwards;
+}
+@keyframes fall{
+to{
+    transform:translateY(120vh)
+}
+}
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.modal img{
+max-width:90%;
+max-height:90%;
+border-radius:20px;
+}
+#loader{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff8fc7,#ffd6ea);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:99999;
+transition:opacity .5s;
+}
+
+#loader img{
+width:200px;
+height:200px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid white;
+margin-bottom:20px;
+}
+
+#loader h2{
+color:white;
+}
+
+#loader p{
+color:white;
+margin:10px 0;
+}
+
+.loading-bar{
+width:250px;
+height:10px;
+background:rgba(255,255,255,.3);
+border-radius:20px;
+overflow:hidden;
+}
+
+.loading-progress{
+height:100%;
+width:0%;
+background:white;
+animation:loading 3s linear forwards;
+}
+
+@keyframes loading{
+from{width:0%}
+to{width:100%}
+}
+</style>
+</head>
+<body>
+
+    <div id="loader">
+
+<img src="sayang.jpeg" alt="Loading">
+
+<h2>Loading Sayang ❤️</h2>
+
+<p>Tunggu sebentar yaa...</p>
+
+<div class="loading-bar">
+
+<div class="loading-progress"></div>
+
+</div>
+
+</div>
+
+<div class="side" style="left:10px;top:10%">❤️</div>
+<div class="side" style="right:10px;top:20%">💕</div>
+<div class="side" style="left:10px;top:40%">💖</div>
+<div class="side" style="right:10px;top:60%">💗</div>
+<div class="side" style="left:10px;top:80%">❤️</div>
+
+<div class="container">
+
+<div class="card hero">
+<h1 id="typing"></h1>
+<p>Website spesial untuk seseorang yang spesial.</p>
+
+<!-- GANTI FOTO DI BAWAH -->
+<img src="april.jpeg" alt="Test">
+
+<!-- GANTI LAGU DI BAWAH -->
+<audio controls loop style="width:100%;margin-top:10px">
+<source src="lagu.mp3" type="audio/mpeg">
+</audio>
+</div>
+
+<div class="card">
+<h2>💘 Seberapa Besar Cintamu?</h2>
+<input type="range" min="0" max="100" value="50" id="love">
+<div class="value"><span id="loveValue">50</span>%</div>
+</div>
+
+<div class="card">
+<h2>😘 Kirim Ciuman</h2>
+<button onclick="kiss()">Tap Disini 😘</button>
+<div class="kiss" id="kiss">0</div>
+</div>
+<div class="card">
+
+<h2>📸 Kenangan Kita</h2>
+
+<div class="slider">
+
+<img src="yon1.jpeg">
+<img src="yon2.jpeg">
+<img src="yon3.jpeg">
+<img src="yon4.jpeg">
+
+</div>
+</div>
+
+
+<div class="card">
+<h2>✨ Alasan Aku Sayang Kamu</h2>
+
+<div class="reason" onclick="toggle(this)">
+😊
+<div class="text">Karena kamu selalu buat aku bahagia setiap hari hehe tapi boong.</div>
+</div>
+
+<div class="reason" onclick="toggle(this)">
+💖
+<div class="text">Karena aku nyaman banget kalau dekat kamu.</div>
+</div>
+
+<div class="reason" onclick="toggle(this)">
+🌷
+<div class="text">Karena kamu cantikkkkk bangettttt.</div>
+</div>
+
+<div class="reason" onclick="toggle(this)">
+🥰
+<div class="text">Karena kamu sabar terus sama aku.</div>
+</div>
+
+<div class="reason" onclick="toggle(this)">
+💕
+<div class="text">Karena kamu ga pernah nyakitin aku hehehe meskipun nyakitin nya pakai tangan.</div>
+</div>
+
+</div>
+
+<div class="card">
+<h2>💌 Kirim Pesan Untuk Aku</h2>
+<div class="card">
+<textarea id="msg" placeholder="Tulis pesanmu di sini..."></textarea>
+<button onclick="sendWA()">kasih pesan buat aku dong</button>
+</div>
+
+<div class="card">
+
+<h2>Permintaan maaf dari aku</h2>
+
+<p>Maaf yah sayang aku tadi ga bermaksud buat kamu ga mood akulohh cuma bercanda sama kamu.
+    tapi kamu malah ga mood gara gara foto aku sama nadin padahal waktu itu aku juga ga sengaja foto
+    di samping nadin. <br> 
+</br> Aku tadi niatnya cuma bercanda sama kamu mau buat kamu cemburu tapi kamu malah marah, 
+aku juga udah mminta maaf sama kamu tapi kamu malah bentak aku, jadi yaa aku agak kecewa aja.
+<br></br>
+    aku ga bales wa kamu bukannya aku marah aku ga marah kok sama kamu cuma aku agak sedih aja kamu mau keluar sama cowo,
+    meskipun dia boti ataupun dia temen kamu dari lama tetep aja aku cemburu padahal ada aku yang bisa nganterin kamu.
+</p>
+
+
+</div>
+
+<div class="card">
+<h2>💖 Surat Untuk sayangkuu</h2>
+<p style="line-height:1.8">
+Hai April ❤️<br><br>
+Terima kasih yah sayang kamu selalu mau dengerin cerita aku.
+Semoga kamu selalu sayang sama aku dan kamu selalu cinta sama aku hehehe.
+💕 Dari Geoganteng untuk April Tersayang.
+</p>
+</div>
+
+<div class="footer">
+✨ Setiap teks dibuat dengan sepenuh hati, khusus buat kamu yang paling spesial. ✨
+</div>
+
+</div>
+
+<script>
+love.oninput=()=>loveValue.innerText=love.value;
+
+let total=0;
+function kiss(){
+total++;
+document.getElementById('kiss').innerText=total;
+}
+
+function toggle(el){
+el.classList.toggle('active');
+}
+
+function sendWA(){
+const nomor='6283846403029';
+const pesan=document.getElementById('msg').value;
+window.open(`https://wa.me/${nomor}?text=${encodeURIComponent(pesan)}`);
+}
+
+function heart(){
+
+const h=document.createElement('div');
+
+const hearts=[
+'❤️','💕','💖','💗','💓','💘'
+];
+
+h.innerHTML=
+hearts[Math.floor(Math.random()*hearts.length)];
+
+h.className='fall';
+
+h.style.left=Math.random()*100+'vw';
+
+h.style.fontSize=
+(20+Math.random()*40)+'px';
+
+h.style.animationDuration=
+(3+Math.random()*4)+'s';
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+h.remove();
+},7000);
+
+}
+
+setInterval(heart,200);
+const text = "Untuk April ❤️";
+
+let i = 0;
+
+function ketik(){
+
+if(i < text.length){
+
+document.getElementById("typing").innerHTML +=
+text.charAt(i);
+
+i++;
+
+setTimeout(ketik,100);
+
+}
+
+}
+
+ketik();
+window.addEventListener('load',()=>{
+
+setTimeout(()=>{
+
+document.getElementById('loader').style.opacity='0';
+
+setTimeout(()=>{
+
+document.getElementById('loader').style.display='none';
+
+},500);
+
+},3000);
+
+});
+document.querySelectorAll('.slider img')
+.forEach(img=>{
+
+img.onclick=()=>{
+
+modal.style.display='flex';
+
+modalImg.src=img.src;
+
+}
+
+});
+
+modal.onclick=()=>{
+modal.style.display='none';
+}
+
+</script>
+...
+<section class="section">
+<h2>🎥 Video Kenangan</h2>
+<video width="300" controls>
+<source src="kenangan.mp4" type="video/mp4">
+</video>
+
+<br><br>
+
+<video width="300" controls>
+    <source src="yon.mp4" type="video/mp4">
+</video>
+
+</section>
+
+<script>
+/* animasi hati */
+</script>
+
+<script>
+window.onload = () => {
+
+setTimeout(()=>{
+
+alert(
+"❤️ Selamat Datang Sayang ❤️\n\nWebsite ini dibuat khusus untukmu."
+);
+
+},1000);
+
+}
+</script>
+
+</body>
+</html>
